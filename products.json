@@ -1,4 +1,6 @@
 {
+  "type": "spiti-pos-backup",
+{
   "inventory": [
     {"name":"Strandrauber Natur Radler (Zitrone and Keller Bier)","category":"Drinks","price":2.5,"unit":"0.5l"},
     {"name":"Strandrauber Natur Radler (Mango and Atlantik Ale)","category":"Drinks","price":2.5,"unit":"0.5l"},
