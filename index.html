@@ -1,208 +1,315 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dein Späti — Dortmund</title>
-    <style>
-        * {margin:0; padding:0; box-sizing:border-box; font-family:Arial,sans-serif;}
-        body {line-height:1.6; color:#f0f0f0; background:#000;}
-        header {background:#111; color:#fff; padding:15px 40px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; border-bottom:2px solid #ffcc00;}
-        .logo {font-size:24px; font-weight:bold; color:#ffcc00;}
-        nav a {color:#fff; text-decoration:none; margin-left:25px; font-size:15px;}
-        nav a:hover {color:#ffcc00;}
-        .hero {background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),url('https://images.unsplash.com/photo-1546639074-bf46b57a7293?w=1200'); background-size:cover; background-position:center; padding:100px 20px; text-align:center; color:#fff;}
-        .hero h1 {font-size:48px; margin-bottom:15px; color:#ffcc00;}
-        .hero p {font-size:20px; margin-bottom:30px; max-width:700px; margin-left:auto; margin-right:auto;}
-        .btn {display:inline-block; background:#ffcc00; color:#000; padding:14px 30px; font-weight:bold; text-decoration:none; border-radius:4px;}
-        .btn:hover {background:#e6b800;}
-        section {padding:60px 40px; max-width:1200px; margin:0 auto;}
-        .section-title {font-size:32px; text-align:center; margin-bottom:40px; color:#ffcc00;}
-        .section-title::after {content:''; display:block; width:60px; height:4px; background:#ffcc00; margin:10px auto 0;}
-        .info-grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:30px;}
-        .info-card {background:#1a1a1a; padding:30px; border-radius:8px; text-align:center; border:1px solid #333;}
-        .info-card h3 {color:#ffcc00; margin-bottom:15px;}
-        .hours-table {max-width:500px; margin:0 auto; background:#1a1a1a; border-radius:8px; border:1px solid #333;}
-        .hours-row {display:flex; justify-content:space-between; padding:14px 25px; border-bottom:1px solid #333;}
-        .hours-row:nth-child(even) {background:#222;}
-        .tabs-container {background:#1a1a1a; border-radius:8px; padding:25px; border:1px solid #333;}
-        .tabs {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:25px; border-bottom:2px solid #333; padding-bottom:15px;}
-        .tab-btn {padding:10px 18px; background:#2a2a2a; color:#fff; border:none; border-radius:4px; cursor:pointer; font-size:14px; font-weight:600;}
-        .tab-btn.active {background:#ffcc00; color:#000;}
-        .tab-content {display:none;}
-        .tab-content.active {display:block;}
-        h3 {margin:25px 0 15px; font-size:18px; color:#ffcc00;}
-        table {width:100%; border-collapse:collapse; background:#222; border-radius:6px; overflow:hidden;}
-        th {background:#ffcc00; color:#000; padding:12px; text-align:left; font-size:14px;}
-        td {padding:10px 12px; border-bottom:1px solid #333; font-size:14px; color:#f0f0f0;}
-        tr:hover td {background:#2a2a2a;}
-        .order-grid {display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px;}
-        .order-item {display:flex; justify-content:space-between; align-items:center; background:#222; padding:12px 15px; border-radius:6px; border:1px solid #444; color:#f0f0f0;}
-        .order-item input {width:60px; padding:6px; border:1px solid #555; border-radius:4px; text-align:center; background:#333; color:#fff;}
-        .order-summary {margin-top:25px; padding:20px; background:#2a2610; border-radius:6px; border:1px solid #444;}
-        .summary-row {display:flex; justify-content:space-between; padding:8px 0; font-size:15px;}
-        .summary-row.total {font-size:24px; font-weight:bold; border-top:2px solid #ffcc00; margin-top:10px; padding-top:15px; color:#ffcc00;}
-        .order-buttons {margin-top:20px; display:flex; gap:12px; flex-wrap:wrap;}
-        button {padding:12px 24px; border:none; border-radius:4px; font-size:15px; font-weight:600; cursor:pointer;}
-        .btn-calc {background:#28a745; color:#fff;}
-        .btn-calc:hover {background:#218838;}
-        .btn-clear {background:#dc3545; color:#fff;}
-        .btn-clear:hover {background:#c82333;}
-        .btn-print {background:#2b6cb0; color:#fff;}
-        .btn-print:hover {background:#225d9e;}
-        footer {background:#111; color:#fff; padding:40px; margin-top:40px; border-top:2px solid #ffcc00;}
-        .footer-content {max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:40px;}
-        .footer-col h3 {color:#ffcc00; margin-bottom:15px;}
-        .footer-col p {color:#ccc; margin-bottom:8px;}
-        .copyright {text-align:center; margin-top:30px; padding-top:20px; border-top:1px solid #333; color:#777; font-size:13px;}
-        h4 {color:#fff; margin:20px 0 10px; font-size:16px;}
-        p {color:#aaa;}
-        @media(max-width:768px) {
-            header {flex-wrap:wrap; padding:15px;}
-            nav {margin-top:10px; width:100%;}
-            nav a {margin:0 8px; font-size:13px;}
-            section {padding:40px 20px;}
-            .hero h1 {font-size:32px;}
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP Späti Berlin – Getränke, Snacks & mehr</title>
+<meta name="description" content="VIP Späti – Getränke, Bier, Snacks und Tabak. Täglich geöffnet.">
+<style>
+:root{
+  --bg:#000; --panel:#0d0d0d; --panel2:#141414;
+  --yellow:#ffcc00; --gold:#ffaa00;
+  --text:#f8fafc; --muted:#a1a1aa;
+  --border:rgba(255,204,0,.15);
+  --radius:16px;
+  --font:'Inter','Segoe UI',system-ui,sans-serif;
+  --title:'Outfit','Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.6}
+a{color:var(--yellow);text-decoration:none}
+
+/* Header */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(0,0,0,.85);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.nav{
+  max-width:1100px;margin:auto;padding:14px 20px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--title);font-weight:800;font-size:1.3rem}
+.brand .dot{
+  width:36px;height:36px;border-radius:10px;
+  background:linear-gradient(135deg,var(--yellow),var(--gold));
+  color:#000;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 0 18px rgba(255,204,0,.4);
+}
+.brand span.hl{color:var(--yellow)}
+.nav-links{display:flex;gap:18px;font-size:.95rem}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:var(--yellow)}
+
+/* Hero */
+.hero{
+  max-width:1100px;margin:auto;padding:80px 20px 60px;text-align:center;
+  position:relative;
+}
+.hero h1{
+  font-family:var(--title);font-size:clamp(2rem,5vw,3.4rem);
+  font-weight:800;line-height:1.1;margin-bottom:16px;
+}
+.hero h1 span{color:var(--yellow);text-shadow:0 0 24px rgba(255,204,0,.35)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:620px;margin:auto}
+.cta{
+  display:inline-flex;align-items:center;gap:10px;margin-top:28px;
+  padding:14px 28px;border-radius:12px;font-weight:700;
+  background:linear-gradient(135deg,var(--yellow),var(--gold));color:#000;
+  box-shadow:0 6px 24px -6px rgba(255,204,0,.6);
+  transition:transform .2s;
+}
+.cta:hover{transform:translateY(-2px)}
+
+/* Sections */
+section{max-width:1100px;margin:auto;padding:60px 20px}
+h2{
+  font-family:var(--title);font-size:clamp(1.6rem,3vw,2.2rem);
+  margin-bottom:28px;font-weight:700;
+}
+h2 span{color:var(--yellow)}
+
+/* Info cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:26px;transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:rgba(255,204,0,.4);transform:translateY(-3px)}
+.card h3{font-size:1.15rem;margin-bottom:8px}
+.card p{color:var(--muted);font-size:.95rem}
+.card .ico{font-size:1.8rem;margin-bottom:10px}
+
+/* Opening hours */
+.hours{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden}
+.hours-row{display:flex;justify-content:space-between;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.04)}
+.hours-row:last-child{border-bottom:none}
+.hours-row .d{color:var(--muted)}
+.hours-row .t{color:var(--yellow);font-weight:600}
+
+/* Products */
+.cat-title{font-family:var(--title);font-size:1.4rem;margin:36px 0 14px;color:var(--yellow)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.prod{
+  background:var(--panel);border:1px solid var(--border);border-radius:12px;
+  padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;
+  transition:border-color .2s;
+}
+.prod:hover{border-color:rgba(255,204,0,.4)}
+.prod .n{font-weight:600;font-size:.95rem}
+.prod .u{color:var(--muted);font-size:.78rem;display:block}
+.prod .p{font-weight:800;color:var(--yellow);white-space:nowrap;font-family:var(--title)}
+
+/* Tobacco note */
+.note{
+  background:rgba(255,204,0,.06);border:1px solid rgba(255,204,0,.25);
+  border-radius:12px;padding:18px 22px;color:var(--muted);font-size:.95rem;
+}
+.note strong{color:var(--yellow)}
+
+/* Order form */
+.order{
+  background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
+  padding:28px;max-width:720px;
+}
+.order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.order-row:last-of-type{border-bottom:none}
+.order-row label{flex:1;font-size:.95rem}
+.order-row .price{color:var(--yellow);font-weight:700;min-width:70px;text-align:right}
+.order-row input{
+  width:72px;padding:8px 10px;border-radius:8px;
+  background:#000;border:1px solid var(--border);color:#fff;text-align:center;
+  font-size:.95rem;
+}
+.order-row input:focus{outline:none;border-color:var(--yellow);box-shadow:0 0 8px rgba(255,204,0,.3)}
+.total-row{display:flex;justify-content:space-between;margin-top:20px;font-size:1.3rem;font-family:var(--title);font-weight:800}
+.total-row span:last-child{color:var(--yellow)}
+.btn-wa{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  margin-top:20px;padding:15px;border-radius:12px;font-weight:700;font-size:1rem;
+  background:linear-gradient(135deg,var(--yellow),var(--gold));color:#000;cursor:pointer;
+  border:none;transition:transform .2s;
+}
+.btn-wa:hover{transform:translateY(-2px)}
+.order-note{color:var(--muted);font-size:.85rem;margin-top:14px;text-align:center}
+
+/* Footer */
+footer{
+  border-top:1px solid var(--border);padding:40px 20px;
+  text-align:center;color:var(--muted);font-size:.9rem;
+}
+footer .links{display:flex;gap:18px;justify-content:center;margin-bottom:12px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+footer a:hover{color:var(--yellow)}
+
+@media(max-width:640px){
+  .nav-links{display:none}
+  .hero{padding:56px 20px 40px}
+  section{padding:44px 20px}
+}
+</style>
 </head>
 <body>
 
-    <header>
-        <div class="logo">🏪 VIP Späti</div>
-        <nav>
-            <a href="#about">Über Uns</a>
-            <a href="#hours">Öffnungszeiten</a>
-            <a href="#inventory">Sortiment</a>
-            <a href="#order">Bestellen</a>
-            <a href="#contact">Kontakt</a>
-        </nav>
-    </header>
+<header>
+  <div class="nav">
+    <div class="brand">
+      <div class="dot">🏪</div>
+      <span>VIP<span class="hl">Späti</span></span>
+    </div>
+    <nav class="nav-links">
+      <a href="#ueber">Über uns</a>
+      <a href="#zeiten">Öffnungszeiten</a>
+      <a href="#sortiment">Sortiment</a>
+      <a href="#bestellung">Bestellung</a>
+    </nav>
+  </div>
+</header>
 
-    <section class="hero">
-        <h1>VIP Späti in Berlin</h1>
-        <p>Getränke, Snacks & mehr — täglich für dich da!</p>
-        <a href="#inventory" class="btn">Jetzt Entdecken</a>
-    </section>
+<div class="hero">
+  <h1>VIP Späti <span>Berlin</span></h1>
+  <p>Getränke, Bier, Snacks & mehr — täglich für dich da.</p>
+  <a class="cta" href="#bestellung">Jetzt bestellen →</a>
+</div>
 
-    <section id="about">
-        <h2 class="section-title">Über Uns</h2>
-        <div class="info-grid">
-            <div class="info-card"><h3>📍 Standort</h3><p>Dortmund, Nordrhein-Westfalen</p></div>
-            <div class="info-card"><h3>🕐 Geöffnet</h3><p>Täglich<br>auch spät abends</p></div>
-            <div class="info-card"><h3>🥤 Alles da</h3><p>Getränke, Bier, Tabak & Snacks</p></div>
-        </div>
-    </section>
+<section id="ueber">
+  <h2>Über <span>uns</span></h2>
+  <div class="cards">
+    <div class="card">
+      <div class="ico">📍</div>
+      <h3>Standort</h3>
+      <p>Berlin — [DEINE STRASSE + HAUSNUMMER]</p>
+    </div>
+    <div class="card">
+      <div class="ico">🕐</div>
+      <h3>Geöffnet</h3>
+      <p>Täglich — auch spät abends</p>
+    </div>
+    <div class="card">
+      <div class="ico">🥤</div>
+      <h3>Alles da</h3>
+      <p>Getränke, Bier, Snacks & Tabak im Laden</p>
+    </div>
+  </div>
+</section>
 
-    <section id="hours" style="background:#111; max-width:100%;">
-        <h2 class="section-title">Öffnungszeiten</h2>
-        <div class="hours-table">
-            <div class="hours-row"><span>Montag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span>Dienstag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span>Mittwoch</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span>Donnerstag</span><span>08:00 – 23:00</span></div>
-            <div class="hours-row"><span>Freitag</span><span>08:00 – 00:00</span></div>
-            <div class="hours-row"><span>Samstag</span><span>09:00 – 00:00</span></div>
-            <div class="hours-row"><span>Sonntag</span><span>10:00 – 22:00</span></div>
-        </div>
-    </section>
+<section id="zeiten">
+  <h2>Öffnungs<span>zeiten</span></h2>
+  <div class="hours">
+    <div class="hours-row"><span class="d">Montag</span><span class="t">08:00 – 23:00</span></div>
+    <div class="hours-row"><span class="d">Dienstag</span><span class="t">08:00 – 23:00</span></div>
+    <div class="hours-row"><span class="d">Mittwoch</span><span class="t">08:00 – 23:00</span></div>
+    <div class="hours-row"><span class="d">Donnerstag</span><span class="t">08:00 – 23:00</span></div>
+    <div class="hours-row"><span class="d">Freitag</span><span class="t">08:00 – 00:00</span></div>
+    <div class="hours-row"><span class="d">Samstag</span><span class="t">09:00 – 00:00</span></div>
+    <div class="hours-row"><span class="d">Sonntag</span><span class="t">10:00 – 22:00</span></div>
+  </div>
+</section>
 
-    <section id="inventory">
-        <h2 class="section-title">Sortiment & Bestellung</h2>
-        <div class="tabs-container">
-            <div class="tabs">
-                <button class="tab-btn" onclick="openTab('inv-all')">📊 Alle Artikel</button>
-                <button class="tab-btn active" onclick="openTab('order')">🛒 Bestellung</button>
-                <button class="tab-btn" onclick="openTab('inv-drinks')">🥤 Getränke</button>
-                <button class="tab-btn" onclick="openTab('inv-beer')">🍺 Bier</button>
-                <button class="tab-btn" onclick="openTab('inv-tobacco')">🚬 Tabak</button>
-                <button class="tab-btn" onclick="openTab('inv-snacks')">🥨 Snacks</button>
-            </div>
+<section id="sortiment">
+  <h2>Unser <span>Sortiment</span></h2>
 
-            <div id="inv-all" class="tab-content">
-                <h3>🥤 Getränke</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Cola 0.5L</td><td>Flasche</td><td>1.20</td><td>50</td></tr>
-                    <tr><td>Cola 1.0L</td><td>Flasche</td><td>2.10</td><td>30</td></tr>
-                    <tr><td>Cola Zero 0.5L</td><td>Flasche</td><td>1.20</td><td>40</td></tr>
-                    <tr><td>Orange Limonade 0.5L</td><td>Flasche</td><td>1.20</td><td>35</td></tr>
-                    <tr><td>Limonade 0.5L</td><td>Flasche</td><td>1.10</td><td>45</td></tr>
-                    <tr><td>Wasser mit Kohlensäure 0.5L</td><td>Flasche</td><td>0.80</td><td>60</td></tr>
-                    <tr><td>Stilles Wasser 0.5L</td><td>Flasche</td><td>0.70</td><td>55</td></tr>
-                    <tr><td>Eistee 0.5L</td><td>Flasche</td><td>1.30</td><td>40</td></tr>
-                    <tr><td>Energy Drink 0.25L</td><td>Dose</td><td>1.50</td><td>48</td></tr>
-                    <tr><td>Fruchtsaft 0.33L</td><td>Flasche</td><td>1.60</td><td>25</td></tr>
-                </table>
-                <h3>🍺 Bier</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Pilsner 0.33L</td><td>Flasche</td><td>1.00</td><td>60</td></tr>
-                    <tr><td>Pilsner 0.5L</td><td>Flasche</td><td>1.50</td><td>45</td></tr>
-                    <tr><td>Weizenbier 0.5L</td><td>Flasche</td><td>1.60</td><td>50</td></tr>
-                    <tr><td>Weizenbier 0.33L</td><td>Flasche</td><td>1.10</td><td>40</td></tr>
-                    <tr><td>Dunkelbier 0.5L</td><td>Flasche</td><td>1.60</td><td>30</td></tr>
-                    <tr><td>Radler 0.5L</td><td>Flasche</td><td>1.50</td><td>35</td></tr>
-                    <tr><td>Pilsner Dose 0.5L</td><td>Dose</td><td>1.40</td><td>48</td></tr>
-                    <tr><td>Weizenbier Dose 0.5L</td><td>Dose</td><td>1.50</td><td>42</td></tr>
-                </table>
-                <h3>🚬 Tabak & Zubehör</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Marke A (Classic)</td><td>Packung</td><td>8.00</td><td>20</td></tr>
-                    <tr><td>Marke A (Lights)</td><td>Packung</td><td>8.00</td><td>18</td></tr>
-                    <tr><td>Marke B (Classic)</td><td>Packung</td><td>7.70</td><td>24</td></tr>
-                    <tr><td>Marke B (Lights)</td><td>Packung</td><td>7.70</td><td>22</td></tr>
-                    <tr><td>Marke C</td><td>Packung</td><td>7.30</td><td>30</td></tr>
-                    <tr><td>Marke D (Premium)</td><td>Packung</td><td>8.50</td><td>15</td></tr>
-                    <tr><td>Marke E (Slims)</td><td>Packung</td><td>7.90</td><td>16</td></tr>
-                    <tr><td>Drehtabak 30g</td><td>Dose</td><td>6.50</td><td>12</td></tr>
-                </table>
-                <h3>🥨 Snacks</h3>
-                <table>
-                    <tr><th>Artikel</th><th>Einheit</th><th>Preis (€)</th><th>Lager</th></tr>
-                    <tr><td>Kartoffelchips Salz</td><td>Tüte</td><td>1.50</td><td>30</td></tr>
-                    <tr><td>Kartoffelchips Paprika</td><td>Tüte</td><td>1.50</td><td>28</td></tr>
-                    <tr><td>Kartoffelchips Sour Cream</td><td>Tüte</td><td>1.60</td><td>25</td></tr>
-                    <tr><td>Brezelsnack</td><td>Packung</td><td>1.30</td><td>35</td></tr>
-                    <tr><td>Erdnüsse</td><td>Tüte</td><td>1.80</td><td>20</td></tr>
-                    <tr><td>Schokolade Vollmilch</td><td>Tafel</td><td>1.20</td><td>40</td></tr>
-                    <tr><td>Schokolade Dunkel</td><td>Tafel</td><td>1.30</td><td>22</td></tr>
-                    <tr><td>Energieriegel</td><td>Stück</td><td>1.80</td><td>18</td></tr>
-                    <tr><td>Popcorn</td><td>Tüte</td><td>1.40</td><td>24</td></tr>
-                    <tr><td>Cracker</td><td>Packung</td><td>1.20</td><td>26</td></tr>
-                </table>
-            </div>
+  <h3 class="cat-title">🥤 Getränke</h3>
+  <div class="prod-grid">
+    <div class="prod"><div><span class="n">Cola 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+    <div class="prod"><div><span class="n">Cola 1.0L</span><span class="u">Flasche</span></div><span class="p">2,10 €</span></div>
+    <div class="prod"><div><span class="n">Cola Zero 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+    <div class="prod"><div><span class="n">Orange Limonade 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+    <div class="prod"><div><span class="n">Wasser mit Kohlensäure 0.5L</span><span class="u">Flasche</span></div><span class="p">0,80 €</span></div>
+    <div class="prod"><div><span class="n">Stilles Wasser 0.5L</span><span class="u">Flasche</span></div><span class="p">0,70 €</span></div>
+    <div class="prod"><div><span class="n">Eistee 0.5L</span><span class="u">Flasche</span></div><span class="p">1,30 €</span></div>
+    <div class="prod"><div><span class="n">Energy Drink 0.25L</span><span class="u">Dose</span></div><span class="p">1,50 €</span></div>
+  </div>
 
-            <div id="order" class="tab-content active">
-                <h3>🛒 Bestellung aufgeben</h3>
-                <p style="margin-bottom:20px; color:#888;">Gib die Menge ein und klicke auf "Gesamt berechnen"</p>
-                
-                <h4>🥤 Getränke</h4>
-                <div class="order-grid">
-                    <div class="order-item"><span>Cola 0.5L — 1.20€</span><input type="number" min="0" value="0" id="o1"></div>
-                    <div class="order-item"><span>Cola 1.0L — 2.10€</span><input type="number" min="0" value="0" id="o2"></div>
-                    <div class="order-item"><span>Cola Zero 0.5L — 1.20€</span><input type="number" min="0" value="0" id="o3"></div>
-                    <div class="order-item"><span>Orange Limonade — 1.20€</span><input type="number" min="0" value="0" id="o4"></div>
-                    <div class="order-item"><span>Limonade 0.5L — 1.10€</span><input type="number" min="0" value="0" id="o5"></div>
-                    <div class="order-item"><span>Wasser 0.5L — 0.80€</span><input type="number" min="0" value="0" id="o6"></div>
-                    <div class="order-item"><span>Stilles Wasser — 0.70€</span><input type="number" min="0" value="0" id="o7"></div>
-                    <div class="order-item"><span>Eistee 0.5L — 1.30€</span><input type="number" min="0" value="0" id="o8"></div>
-                    <div class="order-item"><span>Energy Drink — 1.50€</span><input type="number" min="0" value="0" id="o9"></div>
-                    <div class="order-item"><span>Fruchtsaft 0.33L — 1.60€</span><input type="number" min="0" value="0" id="o10"></div>
-                </div>
+  <h3 class="cat-title">🍺 Bier</h3>
+  <div class="prod-grid">
+    <div class="prod"><div><span class="n">Pilsner 0.33L</span><span class="u">Flasche</span></div><span class="p">1,00 €</span></div>
+    <div class="prod"><div><span class="n">Pilsner 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+    <div class="prod"><div><span class="n">Weizenbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+    <div class="prod"><div><span class="n">Dunkelbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+    <div class="prod"><div><span class="n">Radler 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+    <div class="prod"><div><span class="n">Pilsner Dose 0.5L</span><span class="u">Dose</span></div><span class="p">1,40 €</span></div>
+  </div>
 
-                <h4>🍺 Bier</h4>
-                <div class="order-grid">
-                    <div class="order-item"><span>Pilsner 0.33L — 1.00€</span><input type="number" min="0" value="0" id="o11"></div>
-                    <div class="order-item"><span>Pilsner 0.5L — 1.50€</span><input type="number" min="0" value="0" id="o12"></div>
-                    <div class="order-item"><span>Weizenbier 0.5L — 1.60€</span><input type="number" min="0" value="0" id="o13"></div>
-                    <div class="order-item"><span>Weizenbier 0.33L — 1.10€</span><input type="number" min="0" value="0" id="o14"></div>
-                    <div class="order-item"><span>Dunkelbier 0.5L — 1.60€</span><input type="number" min="0" value="0" id="o15"></div>
-                    <div class="order-item"><span>Radler 0.5L — 1.50€</span><input type="number" min="0" value="0" id="o16"></div>
-                    <div class="order-item"><span>Pilsner Dose 0.5L — 1.40€</span><input type="number" min="0" value="0" id="o17"></div>
-                    <div class="order-item"><span>Weizenbier Dose 0.5L — 1.50€</span><input type="number" min="0" value="0" id="o18"></div>
-                </div>
+  <h3 class="cat-title">🥨 Snacks</h3>
+  <div class="prod-grid">
+    <div class="prod"><div><span class="n">Kartoffelchips Salz</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+    <div class="prod"><div><span class="n">Kartoffelchips Paprika</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+    <div class="prod"><div><span class="n">Erdnüsse</span><span class="u">Tüte</span></div><span class="p">1,80 €</span></div>
+    <div class="prod"><div><span class="n">Schokolade Vollmilch</span><span class="u">Tafel</span></div><span class="p">1,20 €</span></div>
+    <div class="prod"><div><span class="n">Popcorn</span><span class="u">Tüte</span></div><span class="p">1,40 €</span></div>
+    <div class="prod"><div><span class="n">Cracker</span><span class="u">Packung</span></div><span class="p">1,20 €</span></div>
+  </div>
 
-                <h4>🚬 Tabak</h4>
-                <div class="order-grid
+  <h3 class="cat-title">🚬 Tabak & Zubehör</h3>
+  <div class="note">
+    <strong>Hinweis:</strong> Tabakwaren sind ausschließlich im Laden erhältlich (kein Online-Verkauf). 
+    Große Auswahl an Zigaretten, Drehtabak, Filtern und Papers — frag uns vor Ort.
+  </div>
+</section>
+
+<section id="bestellung">
+  <h2>Bestellung <span>aufgeben</span></h2>
+  <div class="order">
+    <div class="order-row"><label>Cola 0.5L</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Cola 0.5L" data-price="1.20"></div>
+    <div class="order-row"><label>Cola 1.0L</label><span class="price">2,10 €</span><input type="number" min="0" value="0" data-name="Cola 1.0L" data-price="2.10"></div>
+    <div class="order-row"><label>Wasser 0.5L</label><span class="price">0,80 €</span><input type="number" min="0" value="0" data-name="Wasser 0.5L" data-price="0.80"></div>
+    <div class="order-row"><label>Eistee 0.5L</label><span class="price">1,30 €</span><input type="number" min="0" value="0" data-name="Eistee 0.5L" data-price="1.30"></div>
+    <div class="order-row"><label>Energy Drink 0.25L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Energy Drink 0.25L" data-price="1.50"></div>
+    <div class="order-row"><label>Pilsner 0.5L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Pilsner 0.5L" data-price="1.50"></div>
+    <div class="order-row"><label>Weizenbier 0.5L</label><span class="price">1,60 €</span><input type="number" min="0" value="0" data-name="Weizenbier 0.5L" data-price="1.60"></div>
+    <div class="order-row"><label>Kartoffelchips Salz</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Kartoffelchips Salz" data-price="1.50"></div>
+    <div class="order-row"><label>Schokolade Vollmilch</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Schokolade Vollmilch" data-price="1.20"></div>
+
+    <div class="total-row"><span>Gesamt</span><span id="total">0,00 €</span></div>
+    <button class="btn-wa" onclick="sendOrder()">📲 Bestellung per WhatsApp senden</button>
+    <p class="order-note">Deine Bestellung wird als Nachricht an den Laden gesendet. Abholung im Laden.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="#ueber">Über uns</a>
+    <a href="#zeiten">Öffnungszeiten</a>
+    <a href="#sortiment">Sortiment</a>
+    <a href="#bestellung">Bestellung</a>
+  </div>
+  <p>© <span id="year"></span> VIP Späti Berlin — Alle Rechte vorbehalten.</p>
+  <p style="margin-top:8px;font-size:.8rem">Impressum: [Name, Adresse] · Datenschutz: [Kontakt]</p>
+</footer>
+
+<script>
+const inputs = document.querySelectorAll('.order-row input');
+function updateTotal(){
+  let total = 0;
+  inputs.forEach(inp=>{
+    const qty = parseInt(inp.value)||0;
+    total += qty * parseFloat(inp.dataset.price);
+  });
+  document.getElementById('total').textContent =
+    total.toFixed(2).replace('.',',') + ' €';
+}
+inputs.forEach(inp=>inp.addEventListener('input', updateTotal));
+
+function sendOrder(){
+  const WA_NUMBER = "YOUR_WHATSAPP_NUMBER"; // e.g. 4915123456789
+  let lines = [];
+  let total = 0;
+  inputs.forEach(inp=>{
+    const qty = parseInt(inp.value)||0;
+    if(qty>0){
+      const lineTotal = qty * parseFloat(inp.dataset.price);
+      total += lineTotal;
+      lines.push(`• ${qty}x ${inp.dataset.name} — ${lineTotal.toFixed(2).replace('.',',')} €`);
+    }
+  });
+  if(lines.length===0){ alert('Bitte zuerst Produkte auswählen.'); return; }
+  const msg = `Hallo VIP Späti, ich möchte bestellen:%0A%0A${lines.join('%0A')}%0A%0AGesamt: ${total.toFixed(2).replace('.',',')} €%0A%0AAbholung im Laden.`;
+  window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
