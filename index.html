@@ -3,14 +3,18 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>VIP Späti Berlin – Getränke, Snacks & mehr</title>
-<meta name="description" content="VIP Späti – Getränke, Bier, Snacks und Tabak. Täglich geöffnet.">
+<title>VIP Späti – Dortmund</title>
+<meta name="description" content="VIP Späti – Getränke, Bier, Snacks & Tabak. Täglich geöffnet.">
 <style>
 :root{
-  --bg:#000; --panel:#0d0d0d; --panel2:#141414;
-  --yellow:#ffcc00; --gold:#ffaa00;
-  --text:#f8fafc; --muted:#a1a1aa;
-  --border:rgba(255,204,0,.15);
+  --bg:#000000;
+  --panel:#0d0d0d;
+  --panel2:#151515;
+  --yellow:#ffcc00;
+  --gold:#ffaa00;
+  --text:#f8fafc;
+  --muted:#a1a1aa;
+  --border:rgba(255,204,0,.16);
   --radius:16px;
   --font:'Inter','Segoe UI',system-ui,sans-serif;
   --title:'Outfit','Segoe UI',system-ui,sans-serif;
@@ -23,14 +27,14 @@ a{color:var(--yellow);text-decoration:none}
 /* Header */
 header{
   position:sticky;top:0;z-index:50;
-  background:rgba(0,0,0,.85);backdrop-filter:blur(12px);
+  background:rgba(0,0,0,.88);backdrop-filter:blur(12px);
   border-bottom:1px solid var(--border);
 }
 .nav{
-  max-width:1100px;margin:auto;padding:14px 20px;
+  max-width:1150px;margin:auto;padding:14px 20px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--title);font-weight:800;font-size:1.3rem}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--title);font-weight:800;font-size:1.25rem}
 .brand .dot{
   width:36px;height:36px;border-radius:10px;
   background:linear-gradient(135deg,var(--yellow),var(--gold));
@@ -44,8 +48,7 @@ header{
 
 /* Hero */
 .hero{
-  max-width:1100px;margin:auto;padding:80px 20px 60px;text-align:center;
-  position:relative;
+  max-width:1150px;margin:auto;padding:80px 20px 60px;text-align:center;
 }
 .hero h1{
   font-family:var(--title);font-size:clamp(2rem,5vw,3.4rem);
@@ -63,7 +66,7 @@ header{
 .cta:hover{transform:translateY(-2px)}
 
 /* Sections */
-section{max-width:1100px;margin:auto;padding:60px 20px}
+section{max-width:1150px;margin:auto;padding:60px 20px}
 h2{
   font-family:var(--title);font-size:clamp(1.6rem,3vw,2.2rem);
   margin-bottom:28px;font-weight:700;
@@ -88,9 +91,27 @@ h2 span{color:var(--yellow)}
 .hours-row .d{color:var(--muted)}
 .hours-row .t{color:var(--yellow);font-weight:600}
 
-/* Products */
-.cat-title{font-family:var(--title);font-size:1.4rem;margin:36px 0 14px;color:var(--yellow)}
-.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+/* Tabs */
+.tabs{
+  display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;
+}
+.tab{
+  padding:10px 18px;border-radius:12px;font-weight:600;font-size:.95rem;
+  background:var(--panel);border:1px solid var(--border);color:var(--muted);
+  cursor:pointer;transition:all .2s;font-family:var(--font);
+}
+.tab:hover{color:var(--yellow);border-color:rgba(255,204,0,.4)}
+.tab.active{
+  background:linear-gradient(135deg,var(--yellow),var(--gold));
+  color:#000;border-color:transparent;font-weight:700;
+}
+
+/* Product grids */
+.cat-block{display:none}
+.cat-block.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.cat-title{font-family:var(--title);font-size:1.35rem;margin:10px 0 14px;color:var(--yellow)}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-bottom:30px}
 .prod{
   background:var(--panel);border:1px solid var(--border);border-radius:12px;
   padding:16px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px;
@@ -111,7 +132,7 @@ h2 span{color:var(--yellow)}
 /* Order form */
 .order{
   background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);
-  padding:28px;max-width:720px;
+  padding:28px;max-width:760px;
 }
 .order-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.05)}
 .order-row:last-of-type{border-bottom:none}
@@ -162,15 +183,15 @@ footer a:hover{color:var(--yellow)}
       <a href="#ueber">Über uns</a>
       <a href="#zeiten">Öffnungszeiten</a>
       <a href="#sortiment">Sortiment</a>
-      <a href="#bestellung">Bestellung</a>
+      <a href="#bestellung">Bestellen</a>
     </nav>
   </div>
 </header>
 
 <div class="hero">
-  <h1>VIP Späti <span>Berlin</span></h1>
+  <h1>VIP Späti <span>Dortmund</span></h1>
   <p>Getränke, Bier, Snacks & mehr — täglich für dich da.</p>
-  <a class="cta" href="#bestellung">Jetzt bestellen →</a>
+  <a class="cta" href="#sortiment">Jetzt entdecken →</a>
 </div>
 
 <section id="ueber">
@@ -179,7 +200,7 @@ footer a:hover{color:var(--yellow)}
     <div class="card">
       <div class="ico">📍</div>
       <h3>Standort</h3>
-      <p>Berlin — [DEINE STRASSE + HAUSNUMMER]</p>
+      <p>Dortmund, Nordrhein-Westfalen</p>
     </div>
     <div class="card">
       <div class="ico">🕐</div>
@@ -208,63 +229,127 @@ footer a:hover{color:var(--yellow)}
 </section>
 
 <section id="sortiment">
-  <h2>Unser <span>Sortiment</span></h2>
+  <h2>Sortiment & <span>Bestellung</span></h2>
 
-  <h3 class="cat-title">🥤 Getränke</h3>
-  <div class="prod-grid">
-    <div class="prod"><div><span class="n">Cola 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
-    <div class="prod"><div><span class="n">Cola 1.0L</span><span class="u">Flasche</span></div><span class="p">2,10 €</span></div>
-    <div class="prod"><div><span class="n">Cola Zero 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
-    <div class="prod"><div><span class="n">Orange Limonade 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
-    <div class="prod"><div><span class="n">Wasser mit Kohlensäure 0.5L</span><span class="u">Flasche</span></div><span class="p">0,80 €</span></div>
-    <div class="prod"><div><span class="n">Stilles Wasser 0.5L</span><span class="u">Flasche</span></div><span class="p">0,70 €</span></div>
-    <div class="prod"><div><span class="n">Eistee 0.5L</span><span class="u">Flasche</span></div><span class="p">1,30 €</span></div>
-    <div class="prod"><div><span class="n">Energy Drink 0.25L</span><span class="u">Dose</span></div><span class="p">1,50 €</span></div>
+  <!-- WORKING TABS -->
+  <div class="tabs" id="tabs">
+    <button class="tab active" data-tab="all">📋 Alle Artikel</button>
+    <button class="tab" data-tab="order">🛒 Bestellung</button>
+    <button class="tab" data-tab="drinks">🥤 Getränke</button>
+    <button class="tab" data-tab="beer">🍺 Bier</button>
+    <button class="tab" data-tab="tobacco">🚬 Tabak</button>
+    <button class="tab" data-tab="snacks">🥨 Snacks</button>
   </div>
 
-  <h3 class="cat-title">🍺 Bier</h3>
-  <div class="prod-grid">
-    <div class="prod"><div><span class="n">Pilsner 0.33L</span><span class="u">Flasche</span></div><span class="p">1,00 €</span></div>
-    <div class="prod"><div><span class="n">Pilsner 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
-    <div class="prod"><div><span class="n">Weizenbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
-    <div class="prod"><div><span class="n">Dunkelbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
-    <div class="prod"><div><span class="n">Radler 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
-    <div class="prod"><div><span class="n">Pilsner Dose 0.5L</span><span class="u">Dose</span></div><span class="p">1,40 €</span></div>
+  <!-- ALL -->
+  <div class="cat-block active" id="tab-all">
+    <h3 class="cat-title">🥤 Getränke</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Cola 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Cola 1.0L</span><span class="u">Flasche</span></div><span class="p">2,10 €</span></div>
+      <div class="prod"><div><span class="n">Cola Zero 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Orange Limonade 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Wasser mit Kohlensäure 0.5L</span><span class="u">Flasche</span></div><span class="p">0,80 €</span></div>
+      <div class="prod"><div><span class="n">Stilles Wasser 0.5L</span><span class="u">Flasche</span></div><span class="p">0,70 €</span></div>
+      <div class="prod"><div><span class="n">Eistee 0.5L</span><span class="u">Flasche</span></div><span class="p">1,30 €</span></div>
+      <div class="prod"><div><span class="n">Energy Drink 0.25L</span><span class="u">Dose</span></div><span class="p">1,50 €</span></div>
+    </div>
+
+    <h3 class="cat-title">🍺 Bier</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Pilsner 0.33L</span><span class="u">Flasche</span></div><span class="p">1,00 €</span></div>
+      <div class="prod"><div><span class="n">Pilsner 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Weizenbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+      <div class="prod"><div><span class="n">Dunkelbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+      <div class="prod"><div><span class="n">Radler 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Pilsner Dose 0.5L</span><span class="u">Dose</span></div><span class="p">1,40 €</span></div>
+    </div>
+
+    <h3 class="cat-title">🥨 Snacks</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Kartoffelchips Salz</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Kartoffelchips Paprika</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Erdnüsse</span><span class="u">Tüte</span></div><span class="p">1,80 €</span></div>
+      <div class="prod"><div><span class="n">Schokolade Vollmilch</span><span class="u">Tafel</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Popcorn</span><span class="u">Tüte</span></div><span class="p">1,40 €</span></div>
+    </div>
+
+    <h3 class="cat-title">🚬 Tabak & Zubehör</h3>
+    <div class="note"><strong>Hinweis:</strong> Tabakwaren sind ausschließlich im Laden erhältlich (kein Online-Verkauf). Große Auswahl vor Ort.</div>
   </div>
 
-  <h3 class="cat-title">🥨 Snacks</h3>
-  <div class="prod-grid">
-    <div class="prod"><div><span class="n">Kartoffelchips Salz</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
-    <div class="prod"><div><span class="n">Kartoffelchips Paprika</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
-    <div class="prod"><div><span class="n">Erdnüsse</span><span class="u">Tüte</span></div><span class="p">1,80 €</span></div>
-    <div class="prod"><div><span class="n">Schokolade Vollmilch</span><span class="u">Tafel</span></div><span class="p">1,20 €</span></div>
-    <div class="prod"><div><span class="n">Popcorn</span><span class="u">Tüte</span></div><span class="p">1,40 €</span></div>
-    <div class="prod"><div><span class="n">Cracker</span><span class="u">Packung</span></div><span class="p">1,20 €</span></div>
+  <!-- DRINKS -->
+  <div class="cat-block" id="tab-drinks">
+    <h3 class="cat-title">🥤 Getränke</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Cola 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Cola 1.0L</span><span class="u">Flasche</span></div><span class="p">2,10 €</span></div>
+      <div class="prod"><div><span class="n">Cola Zero 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Orange Limonade 0.5L</span><span class="u">Flasche</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Limonade 0.5L</span><span class="u">Flasche</span></div><span class="p">1,10 €</span></div>
+      <div class="prod"><div><span class="n">Wasser mit Kohlensäure 0.5L</span><span class="u">Flasche</span></div><span class="p">0,80 €</span></div>
+      <div class="prod"><div><span class="n">Stilles Wasser 0.5L</span><span class="u">Flasche</span></div><span class="p">0,70 €</span></div>
+      <div class="prod"><div><span class="n">Eistee 0.5L</span><span class="u">Flasche</span></div><span class="p">1,30 €</span></div>
+      <div class="prod"><div><span class="n">Energy Drink 0.25L</span><span class="u">Dose</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Fruchtsaft 0.33L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+    </div>
   </div>
 
-  <h3 class="cat-title">🚬 Tabak & Zubehör</h3>
-  <div class="note">
-    <strong>Hinweis:</strong> Tabakwaren sind ausschließlich im Laden erhältlich (kein Online-Verkauf). 
-    Große Auswahl an Zigaretten, Drehtabak, Filtern und Papers — frag uns vor Ort.
+  <!-- BEER -->
+  <div class="cat-block" id="tab-beer">
+    <h3 class="cat-title">🍺 Bier</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Pilsner 0.33L</span><span class="u">Flasche</span></div><span class="p">1,00 €</span></div>
+      <div class="prod"><div><span class="n">Pilsner 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Weizenbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+      <div class="prod"><div><span class="n">Weizenbier 0.33L</span><span class="u">Flasche</span></div><span class="p">1,10 €</span></div>
+      <div class="prod"><div><span class="n">Dunkelbier 0.5L</span><span class="u">Flasche</span></div><span class="p">1,60 €</span></div>
+      <div class="prod"><div><span class="n">Radler 0.5L</span><span class="u">Flasche</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Pilsner Dose 0.5L</span><span class="u">Dose</span></div><span class="p">1,40 €</span></div>
+      <div class="prod"><div><span class="n">Weizenbier Dose 0.5L</span><span class="u">Dose</span></div><span class="p">1,50 €</span></div>
+    </div>
   </div>
-</section>
 
-<section id="bestellung">
-  <h2>Bestellung <span>aufgeben</span></h2>
-  <div class="order">
-    <div class="order-row"><label>Cola 0.5L</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Cola 0.5L" data-price="1.20"></div>
-    <div class="order-row"><label>Cola 1.0L</label><span class="price">2,10 €</span><input type="number" min="0" value="0" data-name="Cola 1.0L" data-price="2.10"></div>
-    <div class="order-row"><label>Wasser 0.5L</label><span class="price">0,80 €</span><input type="number" min="0" value="0" data-name="Wasser 0.5L" data-price="0.80"></div>
-    <div class="order-row"><label>Eistee 0.5L</label><span class="price">1,30 €</span><input type="number" min="0" value="0" data-name="Eistee 0.5L" data-price="1.30"></div>
-    <div class="order-row"><label>Energy Drink 0.25L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Energy Drink 0.25L" data-price="1.50"></div>
-    <div class="order-row"><label>Pilsner 0.5L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Pilsner 0.5L" data-price="1.50"></div>
-    <div class="order-row"><label>Weizenbier 0.5L</label><span class="price">1,60 €</span><input type="number" min="0" value="0" data-name="Weizenbier 0.5L" data-price="1.60"></div>
-    <div class="order-row"><label>Kartoffelchips Salz</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Kartoffelchips Salz" data-price="1.50"></div>
-    <div class="order-row"><label>Schokolade Vollmilch</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Schokolade Vollmilch" data-price="1.20"></div>
+  <!-- TOBACCO -->
+  <div class="cat-block" id="tab-tobacco">
+    <h3 class="cat-title">🚬 Tabak & Zubehör</h3>
+    <div class="note"><strong>Hinweis:</strong> Tabakwaren sind ausschließlich im Laden erhältlich (kein Online-Verkauf). Große Auswahl an Zigaretten, Drehtabak, Filtern und Papers — frag uns vor Ort.</div>
+  </div>
 
-    <div class="total-row"><span>Gesamt</span><span id="total">0,00 €</span></div>
-    <button class="btn-wa" onclick="sendOrder()">📲 Bestellung per WhatsApp senden</button>
-    <p class="order-note">Deine Bestellung wird als Nachricht an den Laden gesendet. Abholung im Laden.</p>
+  <!-- SNACKS -->
+  <div class="cat-block" id="tab-snacks">
+    <h3 class="cat-title">🥨 Snacks</h3>
+    <div class="prod-grid">
+      <div class="prod"><div><span class="n">Kartoffelchips Salz</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Kartoffelchips Paprika</span><span class="u">Tüte</span></div><span class="p">1,50 €</span></div>
+      <div class="prod"><div><span class="n">Kartoffelchips Sour Cream</span><span class="u">Tüte</span></div><span class="p">1,60 €</span></div>
+      <div class="prod"><div><span class="n">Brezelsnack</span><span class="u">Packung</span></div><span class="p">1,30 €</span></div>
+      <div class="prod"><div><span class="n">Erdnüsse</span><span class="u">Tüte</span></div><span class="p">1,80 €</span></div>
+      <div class="prod"><div><span class="n">Schokolade Vollmilch</span><span class="u">Tafel</span></div><span class="p">1,20 €</span></div>
+      <div class="prod"><div><span class="n">Schokolade Dunkel</span><span class="u">Tafel</span></div><span class="p">1,30 €</span></div>
+      <div class="prod"><div><span class="n">Popcorn</span><span class="u">Tüte</span></div><span class="p">1,40 €</span></div>
+      <div class="prod"><div><span class="n">Cracker</span><span class="u">Packung</span></div><span class="p">1,20 €</span></div>
+    </div>
+  </div>
+
+  <!-- ORDER -->
+  <div class="cat-block" id="tab-order">
+    <h3 class="cat-title">🛒 Bestellung aufgeben</h3>
+    <div class="order">
+      <div class="order-row"><label>Cola 0.5L</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Cola 0.5L" data-price="1.20"></div>
+      <div class="order-row"><label>Cola 1.0L</label><span class="price">2,10 €</span><input type="number" min="0" value="0" data-name="Cola 1.0L" data-price="2.10"></div>
+      <div class="order-row"><label>Wasser 0.5L</label><span class="price">0,80 €</span><input type="number" min="0" value="0" data-name="Wasser 0.5L" data-price="0.80"></div>
+      <div class="order-row"><label>Eistee 0.5L</label><span class="price">1,30 €</span><input type="number" min="0" value="0" data-name="Eistee 0.5L" data-price="1.30"></div>
+      <div class="order-row"><label>Energy Drink 0.25L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Energy Drink 0.25L" data-price="1.50"></div>
+      <div class="order-row"><label>Pilsner 0.5L</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Pilsner 0.5L" data-price="1.50"></div>
+      <div class="order-row"><label>Weizenbier 0.5L</label><span class="price">1,60 €</span><input type="number" min="0" value="0" data-name="Weizenbier 0.5L" data-price="1.60"></div>
+      <div class="order-row"><label>Kartoffelchips Salz</label><span class="price">1,50 €</span><input type="number" min="0" value="0" data-name="Kartoffelchips Salz" data-price="1.50"></div>
+      <div class="order-row"><label>Schokolade Vollmilch</label><span class="price">1,20 €</span><input type="number" min="0" value="0" data-name="Schokolade Vollmilch" data-price="1.20"></div>
+
+      <div class="total-row"><span>Gesamt</span><span id="total">0,00 €</span></div>
+      <button class="btn-wa" onclick="sendOrder()">📲 Bestellung per WhatsApp senden</button>
+      <p class="order-note">Deine Bestellung wird als Nachricht an den Laden gesendet. Abholung im Laden.</p>
+    </div>
   </div>
 </section>
 
@@ -273,39 +358,52 @@ footer a:hover{color:var(--yellow)}
     <a href="#ueber">Über uns</a>
     <a href="#zeiten">Öffnungszeiten</a>
     <a href="#sortiment">Sortiment</a>
-    <a href="#bestellung">Bestellung</a>
+    <a href="#bestellung">Bestellen</a>
   </div>
-  <p>© <span id="year"></span> VIP Späti Berlin — Alle Rechte vorbehalten.</p>
+  <p>© <span id="year"></span> VIP Späti Dortmund — Alle Rechte vorbehalten.</p>
   <p style="margin-top:8px;font-size:.8rem">Impressum: [Name, Adresse] · Datenschutz: [Kontakt]</p>
 </footer>
 
 <script>
+/* TABS - working */
+document.getElementById('tabs').addEventListener('click', function(e){
+  const btn = e.target.closest('.tab');
+  if(!btn) return;
+  const tab = btn.dataset.tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.cat-block').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const block = document.getElementById('tab-' + tab);
+  if(block) block.classList.add('active');
+});
+
+/* ORDER TOTAL */
 const inputs = document.querySelectorAll('.order-row input');
 function updateTotal(){
   let total = 0;
-  inputs.forEach(inp=>{
-    const qty = parseInt(inp.value)||0;
+  inputs.forEach(inp => {
+    const qty = parseInt(inp.value) || 0;
     total += qty * parseFloat(inp.dataset.price);
   });
-  document.getElementById('total').textContent =
-    total.toFixed(2).replace('.',',') + ' €';
+  document.getElementById('total').textContent = total.toFixed(2).replace('.', ',') + ' €';
 }
-inputs.forEach(inp=>inp.addEventListener('input', updateTotal));
+inputs.forEach(inp => inp.addEventListener('input', updateTotal));
 
+/* WHATSAPP ORDER */
 function sendOrder(){
   const WA_NUMBER = "YOUR_WHATSAPP_NUMBER"; // e.g. 4915123456789
   let lines = [];
   let total = 0;
-  inputs.forEach(inp=>{
-    const qty = parseInt(inp.value)||0;
-    if(qty>0){
+  inputs.forEach(inp => {
+    const qty = parseInt(inp.value) || 0;
+    if(qty > 0){
       const lineTotal = qty * parseFloat(inp.dataset.price);
       total += lineTotal;
-      lines.push(`• ${qty}x ${inp.dataset.name} — ${lineTotal.toFixed(2).replace('.',',')} €`);
+      lines.push(`• ${qty}x ${inp.dataset.name} — ${lineTotal.toFixed(2).replace('.', ',')} €`);
     }
   });
-  if(lines.length===0){ alert('Bitte zuerst Produkte auswählen.'); return; }
-  const msg = `Hallo VIP Späti, ich möchte bestellen:%0A%0A${lines.join('%0A')}%0A%0AGesamt: ${total.toFixed(2).replace('.',',')} €%0A%0AAbholung im Laden.`;
+  if(lines.length === 0){ alert('Bitte zuerst Produkte auswählen.'); return; }
+  const msg = `Hallo VIP Späti, ich möchte bestellen:%0A%0A${lines.join('%0A')}%0A%0AGesamt: ${total.toFixed(2).replace('.', ',')} €%0A%0AAbholung im Laden.`;
   window.open(`https://wa.me/${WA_NUMBER}?text=${msg}`, '_blank');
 }
 
